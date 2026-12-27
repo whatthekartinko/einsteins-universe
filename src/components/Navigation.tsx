@@ -1,8 +1,9 @@
 import { useState } from 'react';
-import { Atom, Menu, X, Home, Rocket, Orbit, FlaskConical, User, Brain, Code2 } from 'lucide-react';
+import { Atom, Menu, X, Home, Rocket, Orbit, FlaskConical, User, Brain, Code2, Briefcase } from 'lucide-react';
 
 export const NAV_ITEMS = [
-  { path: '/', label: 'Home', icon: Home },
+  { path: '/', label: 'Portfolio', icon: Briefcase },
+  { path: '/universe', label: "Einstein's Universe", icon: Atom },
   { path: '/special-relativity', label: 'Special Relativity', icon: Rocket },
   { path: '/general-relativity', label: 'General Relativity', icon: Orbit },
   { path: '/lab', label: 'Physics Lab', icon: FlaskConical },
@@ -27,7 +28,7 @@ export default function Navigation({ currentPath }: NavigationProps) {
         DEVELOPER: KARTHIK PIRIYAR SENTHILKUMAR
       </p>
       <div className="mx-auto flex h-16 max-w-7xl items-center justify-between px-4 sm:px-6 lg:px-8">
-        <a href="#/" className="group flex items-center gap-3" onClick={() => setOpen(false)}>
+        <a href="#/universe" className="group flex items-center gap-3" onClick={() => setOpen(false)}>
           <span className="relative flex h-10 w-10 items-center justify-center rounded-full bg-gradient-to-br from-electric-500/20 to-nebula-500/20 border border-electric-500/40">
             <Atom className="h-5 w-5 text-electric-400 animate-spin-slow" />
           </span>

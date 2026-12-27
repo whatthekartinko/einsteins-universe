@@ -2,34 +2,32 @@
 
 ## Product intent & audience
 
-- "Einstein's Universe": educational web app teaching special/general relativity and Einstein's life to beginners, with interactive physics tools.
-- Seven pages: Home, Special Relativity, General Relativity, Interactive Physics Lab, Biography, Knowledge Quiz, and Coding Playground (new).
-- Audience: general public / students with no physics background; explanations must be scientifically accurate yet accessible.
+- Dual-purpose app: developer portfolio for **Karthik Piriyar Senthilkumar** (primary landing page) plus the preserved "Einstein's Universe" educational experience (relativity + Einstein's life for beginners).
+- Portfolio is software-development-focused: About Me (beginner developer, learns by building), skill cards (JavaScript/TypeScript, React, Tailwind, Node.js, Vite, SQL), featured-project section, tech stack section.
+- Audience shifted: homepage targets recruiters/visitors evaluating the developer; physics pages retain general-public/student audience.
 
 ## Brand personality & voice
 
-- Premium, futuristic, awe-inspired science tone; playful but rigorous ("mind-blowing facts", "myths, busted" framing).
-- Beginner-friendly explanations paired with accurate physics (real Lorentz-factor math, dates 1879–1955, light-speed calculations).
+- Developer-forward voice on landing page (code-stats strip, "Live & fully functional" badge); physics pages keep the awe-inspired, beginner-friendly but rigorous science tone.
+- Everything free — no paid services, subscriptions, or APIs.
 
 ## Visual design & UX direction
 
-- Dark navy space background; electric blue and purple accents; twinkling stars, shooting stars, drifting nebula glows.
-- Custom animated SVG scientific illustrations: photon light-clock (time dilation), "cosmic trampoline" (curved grid with orbiting planet), orbiting electrons in hero.
-- SPA with hash-based routing (`#/page`), shared nav + shell components; scroll-animated timeline on Biography page.
-- Interactive components: sliders for velocity/mass, live-computed results, presets, rotating Einstein quotes, quiz with difficulty levels, instant feedback, answer review, restart.
-- Coding Playground: monospace editor panel ("mission.js"), terminal-style output panel with line numbers, red readable error messages, one-click example loader buttons — all matching the space theme.
+- Dark navy space theme with blue/purple accents, star animations, nebula glows — consistently applied across portfolio and physics pages.
+- SPA with hash routing (`#/page`); portfolio is root `#/`, physics home moved to `#/universe`.
+- In-page anchor links conflict with hash routing — implement section scrolling (e.g. playground) via JS scroll, not `#anchor` hrefs.
+- Coding Playground extracted into a shared reusable component, embedded on both portfolio homepage and its standalone page.
 
 ## Decisions, constraints & rationale
 
-- Stack: React + TypeScript + Tailwind; per `.bolt/prompt`: `@/` imports, lucide-react icons only, no extra UI packages.
-- All state in-memory; no database, no auth, no paid/external services — fully client-side.
-- Coding Playground executes JavaScript in-browser (no sandbox/eval service); errors caught and displayed inline. Includes 4 preloaded examples: Hello Universe, sunlight travel time (light-speed math), time dilation (Lorentz factor), planet light-distances table — plus an explainer of how JS powers the physics.
-- Existing pages preserved; playground added without redesigning prior sections. Typecheck and production build pass.
+- Stack: Vite + React + TypeScript + Tailwind; per `.bolt/prompt`: `@/` imports, lucide-react icons, no extra UI packages.
+- All client-side, in-memory state; no auth, database, or external services.
+- Playground runs JS in-browser (no sandbox); errors caught and shown inline in red; 4 preloaded examples (hello world, sunlight travel time, time dilation/Lorentz factor, planet light-distances).
+- No existing pages/features removed; nav relabeled so "Einstein's Universe" points to `#/universe`. Typecheck and production build pass.
 
 ## Open questions & assumptions
 
-- Assumed hash routing suffices; may switch to react-router if deep links/SEO matter.
-- Code execution is plain in-browser eval — no sandbox isolation; fine for trusted demo content but a consideration if user-supplied code is shared.
-- Quiz content (10 questions, 3 difficulty tiers) is author-written; accuracy should be reviewed/expanded.
-- Mobile behavior of visualizers, star animations, and the code editor untested beyond responsive layout defaults.
-- Possible future additions: more lab simulations (length contraction, E=mc²), larger quiz bank, more playground examples.
+- Eval-based execution lacks sandbox isolation — fine for trusted demo content; reconsider if user-supplied code sharing is added.
+- Quiz content (10 questions, 3 difficulty tiers) is author-written; should be reviewed/expanded.
+- Mobile behavior of visualizers, star animations, and code editor untested beyond responsive defaults.
+- Possible additions: more lab simulations (length contraction, E=mc²), larger quiz bank, more playground examples, more portfolio projects.

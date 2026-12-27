@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react';
 import StarField from '@/components/StarField';
 import Navigation from '@/components/Navigation';
+import PortfolioPage from '@/pages/PortfolioPage';
 import HomePage from '@/pages/HomePage';
 import SpecialRelativityPage from '@/pages/SpecialRelativityPage';
 import GeneralRelativityPage from '@/pages/GeneralRelativityPage';
@@ -15,7 +16,8 @@ function getPath(): string {
 }
 
 const routes: Record<string, { title: string; component: () => JSX.Element }> = {
-  '/': { title: "Home — Einstein's Universe", component: HomePage },
+  '/': { title: 'Karthik Piriyar Senthilkumar — Developer Portfolio', component: PortfolioPage },
+  '/universe': { title: "Einstein's Universe", component: HomePage },
   '/special-relativity': { title: 'Special Relativity — Einstein\'s Universe', component: SpecialRelativityPage },
   '/general-relativity': { title: 'General Relativity — Einstein\'s Universe', component: GeneralRelativityPage },
   '/lab': { title: 'Physics Lab — Einstein\'s Universe', component: LabPage },
