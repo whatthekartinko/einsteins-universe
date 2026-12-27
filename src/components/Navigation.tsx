@@ -22,6 +22,9 @@ export default function Navigation({ currentPath }: NavigationProps) {
 
   return (
     <header className="fixed inset-x-0 top-0 z-50 border-b border-space-700/40 bg-space-950/75 backdrop-blur-xl">
+      <p className="whitespace-nowrap border-b border-space-700/40 px-4 py-1 text-right font-mono text-[10px] leading-4 tracking-wide text-slate-300 sm:text-xs sm:leading-4">
+        DEVELOPER: KARTHIK PIRIYAR SENTHILKUMAR
+      </p>
       <div className="mx-auto flex h-16 max-w-7xl items-center justify-between px-4 sm:px-6 lg:px-8">
         <a href="#/" className="group flex items-center gap-3" onClick={() => setOpen(false)}>
           <span className="relative flex h-10 w-10 items-center justify-center rounded-full bg-gradient-to-br from-electric-500/20 to-nebula-500/20 border border-electric-500/40">
