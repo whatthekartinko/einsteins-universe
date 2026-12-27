@@ -1,0 +1,82 @@
+import { useState } from 'react';
+import { Atom, Menu, X, Home, Rocket, Orbit, FlaskConical, User, Brain } from 'lucide-react';
+
+export const NAV_ITEMS = [
+  { path: '/', label: 'Home', icon: Home },
+  { path: '/special-relativity', label: 'Special Relativity', icon: Rocket },
+  { path: '/general-relativity', label: 'General Relativity', icon: Orbit },
+  { path: '/lab', label: 'Physics Lab', icon: FlaskConical },
+  { path: '/biography', label: "Einstein's Biography", icon: User },
+  { path: '/quiz', label: 'Knowledge Quiz', icon: Brain },
+];
+
+interface NavigationProps {
+  currentPath: string;
+}
+
+export default function Navigation({ currentPath }: NavigationProps) {
+  const [open, setOpen] = useState(false);
+
+  const isActive = (path: string) =>
+    path === '/' ? currentPath === '/' : currentPath.startsWith(path);
+
+  return (
+    <header className="fixed inset-x-0 top-0 z-50 border-b border-space-700/40 bg-space-950/75 backdrop-blur-xl">
+      <div className="mx-auto flex h-16 max-w-7xl items-center justify-between px-4 sm:px-6 lg:px-8">
+        <a href="#/" className="group flex items-center gap-3" onClick={() => setOpen(false)}>
+          <span className="relative flex h-10 w-10 items-center justify-center rounded-full bg-gradient-to-br from-electric-500/20 to-nebula-500/20 border border-electric-500/40">
+            <Atom className="h-5 w-5 text-electric-400 animate-spin-slow" />
+          </span>
+          <span className="font-display text-sm font-bold tracking-widest uppercase sm:text-base">
+            <span className="text-white">Einstein's</span> <span className="accent-gradient">Universe</span>
+          </span>
+        </a>
+
+        <nav className="hidden items-center gap-1 lg:flex">
+          {NAV_ITEMS.map(({ path, label, icon: Icon }) => (
+            <a
+              key={path}
+              href={`#${path}`}
+              className={`flex items-center gap-2 rounded-full px-3.5 py-2 text-sm font-medium transition-all duration-300 ${
+                isActive(path)
+                  ? 'bg-electric-500/15 text-electric-300 shadow-[inset_0_0_0_1px_rgba(56,189,248,0.4)]'
+                  : 'text-slate-400 hover:bg-space-800/60 hover:text-slate-100'
+              }`}
+            >
+              <Icon className="h-4 w-4" />
+              <span className="whitespace-nowrap">{label}</span>
+            </a>
+          ))}
+        </nav>
+
+        <button
+          className="flex h-10 w-10 items-center justify-center rounded-full border border-space-600/60 text-slate-300 lg:hidden"
+          onClick={() => setOpen((v) => !v)}
+          aria-label="Toggle menu"
+        >
+          {open ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
+        </button>
+      </div>
+
+      {open && (
+        <nav className="border-t border-space-700/40 bg-space-950/95 px-4 pb-6 pt-2 backdrop-blur-xl lg:hidden">
+          {NAV_ITEMS.map(({ path, label, icon: Icon }) => (
+            <a
+              key={path}
+              href={`#${path}`}
+              onClick={() => setOpen(false)}
+              className={`mt-1 flex items-center gap-3 rounded-xl px-4 py-3 text-sm font-medium transition-colors ${
+                isActive(path)
+                  ? 'bg-electric-500/15 text-electric-300'
+                  : 'text-slate-300 hover:bg-space-800/60'
+              }`}
+            >
+              <Icon className="h-4 w-4" />
+              {label}
+            </a>
+          ))}
+        </nav>
+      )}
+    </header>
+  );
+}
