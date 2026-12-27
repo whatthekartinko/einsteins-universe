@@ -1,11 +1,12 @@
 import { useState } from 'react';
-import { Atom, Menu, X, Home, Rocket, Orbit, FlaskConical, User, Brain } from 'lucide-react';
+import { Atom, Menu, X, Home, Rocket, Orbit, FlaskConical, User, Brain, Code2 } from 'lucide-react';
 
 export const NAV_ITEMS = [
   { path: '/', label: 'Home', icon: Home },
   { path: '/special-relativity', label: 'Special Relativity', icon: Rocket },
   { path: '/general-relativity', label: 'General Relativity', icon: Orbit },
   { path: '/lab', label: 'Physics Lab', icon: FlaskConical },
+  { path: '/playground', label: 'Coding Playground', icon: Code2 },
   { path: '/biography', label: "Einstein's Biography", icon: User },
   { path: '/quiz', label: 'Knowledge Quiz', icon: Brain },
 ];
