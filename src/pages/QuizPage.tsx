@@ -163,23 +163,23 @@ export default function QuizPage() {
   };
 
   return (
-    <div className="mx-auto max-w-3xl px-4 pb-24 pt-28 sm:px-6 lg:px-8 lg:pt-36">
-      <header className="text-center">
-        <div className="mx-auto mb-6 flex h-16 w-16 items-center justify-center rounded-2xl border border-rose-500/40 bg-rose-500/10">
-          <Brain className="h-8 w-8 text-rose-300" />
+    <div className="mx-auto w-full max-w-3xl px-4 pb-24 pt-28 min-w-0 sm:px-6 lg:px-8 lg:pt-36">
+      <header className="min-w-0 text-center">
+        <div className="mx-auto mb-6 flex h-14 w-14 items-center justify-center rounded-2xl border border-rose-500/40 bg-rose-500/10 sm:h-16 sm:w-16">
+          <Brain className="h-7 w-7 text-rose-300 sm:h-8 sm:w-8" />
         </div>
         <p className="mb-3 font-mono text-xs uppercase tracking-[0.3em] text-rose-300">Final Challenge</p>
-        <h1 className="font-display text-4xl font-bold text-white glow-text sm:text-5xl">Knowledge Quiz</h1>
-        <p className="mx-auto mt-5 max-w-2xl text-base leading-relaxed text-slate-400 sm:text-lg">
+        <h1 className="break-words font-display text-3xl font-bold text-white glow-text sm:text-5xl">Knowledge Quiz</h1>
+        <p className="mx-auto mt-5 max-w-2xl break-words text-sm leading-relaxed text-slate-400 sm:text-base sm:text-lg">
           Ten questions, three difficulty levels, instant explanations. No time pressure — the
           universe is patient.
         </p>
       </header>
 
       {!finished ? (
-        <section className="glass-panel mt-12 p-6 sm:p-8">
+        <section className="glass-panel mt-10 w-full min-w-0 overflow-hidden p-4 sm:mt-12 sm:p-6 md:p-8">
           {/* Progress */}
-          <div className="flex items-center justify-between text-xs text-slate-400">
+          <div className="flex flex-wrap items-center justify-between gap-2 text-xs text-slate-400">
             <span className="font-mono">
               Question {current + 1} / {QUESTIONS.length}
             </span>
@@ -198,7 +198,7 @@ export default function QuizPage() {
               {question.level}
             </span>
           </div>
-          <h2 className="mt-4 font-display text-xl font-semibold leading-snug text-white sm:text-2xl">
+          <h2 className="mt-4 break-words font-display text-lg font-semibold leading-snug text-white sm:text-2xl">
             {question.question}
           </h2>
 
@@ -218,11 +218,11 @@ export default function QuizPage() {
                   key={i}
                   onClick={() => handleSelect(i)}
                   disabled={selected !== null}
-                  className={`flex w-full items-center justify-between gap-4 rounded-xl border p-4 text-left text-sm transition-all duration-200 sm:text-base ${cls} ${selected === null ? 'cursor-pointer' : 'cursor-default'}`}
+                  className={`flex w-full min-w-0 items-center justify-between gap-3 rounded-xl border p-3.5 text-left text-sm transition-all duration-200 sm:gap-4 sm:p-4 sm:text-base ${cls} ${selected === null ? 'cursor-pointer' : 'cursor-default'}`}
                 >
-                  <span className="flex items-center gap-3 text-slate-200">
-                    <span className="font-mono text-xs text-slate-500">{String.fromCharCode(65 + i)}</span>
-                    {option}
+                  <span className="flex min-w-0 items-start gap-3 text-slate-200">
+                    <span className="mt-0.5 shrink-0 font-mono text-xs text-slate-500">{String.fromCharCode(65 + i)}</span>
+                    <span className="min-w-0 break-words leading-relaxed">{option}</span>
                   </span>
                   {selected !== null && isAnswer && <CheckCircle2 className="h-5 w-5 shrink-0 text-emerald-400" />}
                   {selected !== null && isChosen && !isAnswer && <XCircle className="h-5 w-5 shrink-0 text-rose-400" />}
@@ -235,13 +235,13 @@ export default function QuizPage() {
           {selected !== null && (
             <div className="mt-6">
               <div className="rounded-xl border border-electric-500/20 bg-electric-500/5 p-4">
-                <p className="text-sm leading-relaxed text-slate-300">
+                <p className="break-words text-sm leading-relaxed text-slate-300">
                   <span className="font-semibold text-electric-300">Why: </span>
                   {question.explanation}
                 </p>
               </div>
               <div className="mt-5 flex justify-end">
-                <button onClick={handleNext} className="btn-primary !px-5 !py-2.5 text-sm">
+                <button onClick={handleNext} className="btn-primary w-full justify-center !px-5 !py-2.5 text-sm sm:w-auto">
                   {current + 1 >= QUESTIONS.length ? 'See results' : 'Next question'}
                   <ChevronRight className="h-4 w-4" />
                 </button>
@@ -250,16 +250,16 @@ export default function QuizPage() {
           )}
         </section>
       ) : (
-        <section className="glass-panel mt-12 p-8 text-center sm:p-10">
-          <div className="mx-auto flex h-24 w-24 items-center justify-center rounded-full border border-electric-500/40 bg-electric-500/10">
-            <Award className="h-10 w-10 text-electric-300" />
+        <section className="glass-panel mt-10 w-full min-w-0 overflow-hidden p-5 text-center sm:mt-12 sm:p-8 md:p-10">
+          <div className="mx-auto flex h-20 w-20 items-center justify-center rounded-full border border-electric-500/40 bg-electric-500/10 sm:h-24 sm:w-24">
+            <Award className="h-9 w-9 text-electric-300 sm:h-10 sm:w-10" />
           </div>
-          <div className="mt-6 font-mono text-5xl font-semibold text-white">
+          <div className="mt-6 break-words font-mono text-4xl font-semibold text-white sm:text-5xl">
             {score}
             <span className="text-2xl text-slate-500">/{QUESTIONS.length}</span>
           </div>
-          <h2 className="mt-4 font-display text-2xl font-semibold text-white">{scoreMessage().title}</h2>
-          <p className="mx-auto mt-3 max-w-md text-sm leading-relaxed text-slate-400 sm:text-base">
+          <h2 className="mt-4 break-words font-display text-xl font-semibold text-white sm:text-2xl">{scoreMessage().title}</h2>
+          <p className="mx-auto mt-3 max-w-md break-words text-sm leading-relaxed text-slate-400 sm:text-base">
             {scoreMessage().body}
           </p>
 
@@ -270,7 +270,7 @@ export default function QuizPage() {
               return (
                 <div
                   key={i}
-                  className={`flex items-start gap-3 rounded-xl border p-3.5 text-sm ${
+                  className={`flex min-w-0 items-start gap-3 rounded-xl border p-3.5 text-sm ${
                     a.correct ? 'border-emerald-500/30 bg-emerald-500/5' : 'border-rose-500/30 bg-rose-500/5'
                   }`}
                 >
@@ -279,10 +279,10 @@ export default function QuizPage() {
                   ) : (
                     <XCircle className="mt-0.5 h-4 w-4 shrink-0 text-rose-400" />
                   )}
-                  <div>
-                    <p className="text-slate-200">{q.question}</p>
+                  <div className="min-w-0">
+                    <p className="break-words leading-relaxed text-slate-200">{q.question}</p>
                     {!a.correct && (
-                      <p className="mt-1 text-xs text-slate-400">
+                      <p className="mt-1 break-words text-xs leading-relaxed text-slate-400">
                         Correct answer: <span className="text-emerald-300">{q.options[q.answerIndex]}</span>
                       </p>
                     )}
@@ -292,7 +292,7 @@ export default function QuizPage() {
             })}
           </div>
 
-          <button onClick={handleRestart} className="btn-primary mt-8">
+          <button onClick={handleRestart} className="btn-primary mt-8 w-full justify-center sm:w-auto">
             <RotateCcw className="h-4 w-4" /> Try again
           </button>
         </section>
