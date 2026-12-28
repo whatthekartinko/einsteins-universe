@@ -27,35 +27,39 @@ export default function Navigation({ currentPath }: NavigationProps) {
       <p className="whitespace-nowrap border-b border-space-700/40 px-4 py-1 text-right font-mono text-[10px] leading-4 tracking-wide text-slate-300 sm:text-xs sm:leading-4">
         DEVELOPER: KARTHIK PIRIYAR SENTHILKUMAR
       </p>
-      <div className="mx-auto flex h-16 max-w-7xl items-center justify-between px-4 sm:px-6 lg:px-8">
-        <a href="#/universe" className="group flex items-center gap-3" onClick={() => setOpen(false)}>
-          <span className="relative flex h-10 w-10 items-center justify-center rounded-full bg-gradient-to-br from-electric-500/20 to-nebula-500/20 border border-electric-500/40">
+      <div className="mx-auto flex h-16 max-w-[1600px] items-center justify-between gap-3 px-4 min-w-0 sm:px-6 lg:px-4 xl:px-6">
+        <a href="#/universe" className="group flex shrink-0 items-center gap-3" onClick={() => setOpen(false)}>
+          <span className="relative flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-gradient-to-br from-electric-500/20 to-nebula-500/20 border border-electric-500/40">
             <Atom className="h-5 w-5 text-electric-400 animate-spin-slow" />
           </span>
-          <span className="font-display text-sm font-bold tracking-widest uppercase sm:text-base">
+          <span className="hidden font-display text-sm font-bold tracking-widest uppercase md:inline">
             <span className="text-white">Einstein's</span> <span className="accent-gradient">Universe</span>
           </span>
         </a>
 
-        <nav className="hidden items-center gap-1 lg:flex">
+        {/* Desktop: compact nav; falls back to horizontal scroll when space runs out */}
+        <nav
+          className="hidden min-w-0 flex-1 items-center gap-0.5 overflow-x-auto lg:flex xl:gap-1 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
+          aria-label="Primary"
+        >
           {NAV_ITEMS.map(({ path, label, icon: Icon }) => (
             <a
               key={path}
               href={`#${path}`}
-              className={`flex items-center gap-2 rounded-full px-3.5 py-2 text-sm font-medium transition-all duration-300 ${
+              className={`flex shrink-0 items-center gap-1.5 rounded-full px-2.5 py-1.5 text-[13px] font-medium transition-all duration-300 xl:px-3 xl:text-sm ${
                 isActive(path)
                   ? 'bg-electric-500/15 text-electric-300 shadow-[inset_0_0_0_1px_rgba(56,189,248,0.4)]'
                   : 'text-slate-400 hover:bg-space-800/60 hover:text-slate-100'
               }`}
             >
-              <Icon className="h-4 w-4" />
+              <Icon className="h-3.5 w-3.5 shrink-0 xl:h-4 xl:w-4" />
               <span className="whitespace-nowrap">{label}</span>
             </a>
           ))}
         </nav>
 
         <button
-          className="flex h-10 w-10 items-center justify-center rounded-full border border-space-600/60 text-slate-300 lg:hidden"
+          className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-space-600/60 text-slate-300 lg:hidden"
           onClick={() => setOpen((v) => !v)}
           aria-label="Toggle menu"
         >
@@ -64,7 +68,7 @@ export default function Navigation({ currentPath }: NavigationProps) {
       </div>
 
       {open && (
-        <nav className="border-t border-space-700/40 bg-space-950/95 px-4 pb-6 pt-2 backdrop-blur-xl lg:hidden">
+        <nav className="max-h-[calc(100vh-6.5rem)] overflow-y-auto border-t border-space-700/40 bg-space-950/95 px-4 pb-6 pt-2 backdrop-blur-xl lg:hidden">
           {NAV_ITEMS.map(({ path, label, icon: Icon }) => (
             <a
               key={path}
