@@ -1,4 +1,4 @@
-import { Atom, ArrowRight, Braces, Code2, Cpu, Database, Github, Layers, Linkedin, Mail, Rocket, Server, Sparkles, TerminalSquare } from 'lucide-react';
+import { Atom, ArrowRight, Braces, Code2, Cpu, Database, Github, Layers, Mail, Rocket, Server, Sparkles, TerminalSquare } from 'lucide-react';
 import CodePlayground from '@/components/playground/CodePlayground';
 import { playgroundExamples } from '@/lib/playground';
 
@@ -104,11 +104,8 @@ export default function PortfolioPage() {
               </p>
             </div>
             <div className="flex flex-col justify-center gap-3 border-space-700/50 lg:border-l lg:pl-8">
-              <a href="https://github.com/" target="_blank" rel="noreferrer" className="flex items-center gap-3 rounded-xl border border-space-700/60 bg-space-900/50 px-5 py-3.5 text-sm font-medium text-slate-300 transition-all duration-300 hover:border-electric-500/50 hover:text-electric-300">
+              <a href="https://github.com/whatthekartinko" target="_blank" rel="noreferrer" className="flex items-center gap-3 rounded-xl border border-space-700/60 bg-space-900/50 px-5 py-3.5 text-sm font-medium text-slate-300 transition-all duration-300 hover:border-electric-500/50 hover:text-electric-300">
                 <Github className="h-4 w-4" /> GitHub
-              </a>
-              <a href="https://www.linkedin.com/" target="_blank" rel="noreferrer" className="flex items-center gap-3 rounded-xl border border-space-700/60 bg-space-900/50 px-5 py-3.5 text-sm font-medium text-slate-300 transition-all duration-300 hover:border-electric-500/50 hover:text-electric-300">
-                <Linkedin className="h-4 w-4" /> LinkedIn
               </a>
               <a href="mailto:hello@example.com" className="flex items-center gap-3 rounded-xl border border-space-700/60 bg-space-900/50 px-5 py-3.5 text-sm font-medium text-slate-300 transition-all duration-300 hover:border-nebula-500/50 hover:text-nebula-300">
                 <Mail className="h-4 w-4" /> Contact me
