@@ -4,7 +4,7 @@ import { fileURLToPath, URL } from 'node:url';
 
 // https://vitejs.dev/config/
 export default defineConfig({
-  base: '/einsteins-universe/',
+ base: process.env.GITHUB_ACTIONS ? '/einsteins-universe/' : '/',
   plugins: [react()],
   resolve: {
     alias: {
