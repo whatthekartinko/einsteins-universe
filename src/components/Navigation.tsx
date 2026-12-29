@@ -1,5 +1,5 @@
-import { useState } from 'react';
-import { Atom, Menu, X, Home, Rocket, Orbit, FlaskConical, User, Brain, Code2, Briefcase } from 'lucide-react';
+import { useEffect, useRef, useState } from 'react';
+import { Atom, Menu, X, Rocket, Orbit, FlaskConical, User, Brain, Code2, Briefcase, MoreHorizontal, ChevronDown } from 'lucide-react';
 
 export const NAV_ITEMS = [
   { path: '/', label: 'Portfolio', icon: Briefcase },
@@ -12,15 +12,47 @@ export const NAV_ITEMS = [
   { path: '/quiz', label: 'Knowledge Quiz', icon: Brain },
 ];
 
+const PRIMARY_ITEMS = NAV_ITEMS.slice(0, 5);
+const MORE_ITEMS = NAV_ITEMS.slice(5);
+
 interface NavigationProps {
   currentPath: string;
 }
 
+const linkBase =
+  'flex shrink-0 items-center gap-1.5 rounded-full px-3 py-1.5 text-sm font-medium transition-all duration-300';
+
+function linkStyle(isActive: boolean): string {
+  return isActive
+    ? `${linkBase} bg-electric-500/15 text-electric-300 shadow-[inset_0_0_0_1px_rgba(56,189,248,0.4)]`
+    : `${linkBase} text-slate-400 hover:bg-space-800/60 hover:text-slate-100`;
+}
+
 export default function Navigation({ currentPath }: NavigationProps) {
   const [open, setOpen] = useState(false);
+  const [moreOpen, setMoreOpen] = useState(false);
+  const moreRef = useRef<HTMLDivElement | null>(null);
 
   const isActive = (path: string) =>
     path === '/' ? currentPath === '/' : currentPath.startsWith(path);
+
+  const moreActive = MORE_ITEMS.some(({ path }) => isActive(path));
+
+  // Close the More dropdown when clicking outside or navigating
+  useEffect(() => {
+    if (!moreOpen) return;
+    const onClickOutside = (event: MouseEvent) => {
+      if (moreRef.current && !moreRef.current.contains(event.target as Node)) {
+        setMoreOpen(false);
+      }
+    };
+    document.addEventListener('mousedown', onClickOutside);
+    return () => document.removeEventListener('mousedown', onClickOutside);
+  }, [moreOpen]);
+
+  useEffect(() => {
+    setMoreOpen(false);
+  }, [currentPath]);
 
   return (
     <header className="fixed inset-x-0 top-0 z-50 border-b border-space-700/40 bg-space-950/75 backdrop-blur-xl">
@@ -37,25 +69,51 @@ export default function Navigation({ currentPath }: NavigationProps) {
           </span>
         </a>
 
-        {/* Desktop: compact nav; falls back to horizontal scroll when space runs out */}
-        <nav
-          className="hidden min-w-0 flex-1 items-center gap-0.5 overflow-x-auto lg:flex xl:gap-1 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
-          aria-label="Primary"
-        >
-          {NAV_ITEMS.map(({ path, label, icon: Icon }) => (
-            <a
-              key={path}
-              href={`#${path}`}
-              className={`flex shrink-0 items-center gap-1.5 rounded-full px-2.5 py-1.5 text-[13px] font-medium transition-all duration-300 xl:px-3 xl:text-sm ${
-                isActive(path)
-                  ? 'bg-electric-500/15 text-electric-300 shadow-[inset_0_0_0_1px_rgba(56,189,248,0.4)]'
-                  : 'text-slate-400 hover:bg-space-800/60 hover:text-slate-100'
-              }`}
-            >
-              <Icon className="h-3.5 w-3.5 shrink-0 xl:h-4 xl:w-4" />
+        {/* Desktop: five primary items + More dropdown */}
+        <nav className="hidden min-w-0 items-center gap-1 lg:flex" aria-label="Primary">
+          {PRIMARY_ITEMS.map(({ path, label, icon: Icon }) => (
+            <a key={path} href={`#${path}`} className={linkStyle(isActive(path))}>
+              <Icon className="h-4 w-4 shrink-0" />
               <span className="whitespace-nowrap">{label}</span>
             </a>
           ))}
+
+          <div ref={moreRef} className="relative shrink-0">
+            <button
+              onClick={() => setMoreOpen((v) => !v)}
+              aria-haspopup="menu"
+              aria-expanded={moreOpen}
+              className={moreActive ? linkBase + ' bg-electric-500/15 text-electric-300 shadow-[inset_0_0_0_1px_rgba(56,189,248,0.4)]' : linkBase}
+            >
+              <MoreHorizontal className="h-4 w-4 shrink-0" />
+              <span className="whitespace-nowrap">More</span>
+              <ChevronDown className={`h-3.5 w-3.5 shrink-0 transition-transform duration-300 ${moreOpen ? 'rotate-180' : ''}`} />
+            </button>
+
+            {moreOpen && (
+              <div
+                role="menu"
+                className="absolute right-0 top-full mt-2 w-60 overflow-hidden rounded-2xl border border-space-700/60 bg-space-950/95 shadow-xl shadow-space-950/60 backdrop-blur-xl"
+              >
+                {MORE_ITEMS.map(({ path, label, icon: Icon }) => (
+                  <a
+                    key={path}
+                    href={`#${path}`}
+                    role="menuitem"
+                    onClick={() => setMoreOpen(false)}
+                    className={`flex items-center gap-3 px-5 py-3 text-sm font-medium transition-colors ${
+                      isActive(path)
+                        ? 'bg-electric-500/15 text-electric-300'
+                        : 'text-slate-300 hover:bg-space-800/70 hover:text-slate-100'
+                    }`}
+                  >
+                    <Icon className="h-4 w-4 shrink-0" />
+                    <span className="whitespace-nowrap">{label}</span>
+                  </a>
+                ))}
+              </div>
+            )}
+          </div>
         </nav>
 
         <button
