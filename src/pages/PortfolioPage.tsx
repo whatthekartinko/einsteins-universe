@@ -62,7 +62,7 @@ export default function PortfolioPage() {
           >
             Try the Coding Playground <ArrowRight className="h-4 w-4" />
           </button>
-          <a href="#/explore" className="btn-ghost">
+          <a href="/" className="btn-ghost">
             Explore the Physics Experience
           </a>
         </div>
@@ -165,7 +165,7 @@ export default function PortfolioPage() {
               ))}
             </div>
             <div className="mt-7 flex flex-wrap gap-3">
-              <a href="#/explore" className="btn-primary !px-5 !py-2.5 text-sm">
+              <a href="/" className="btn-primary !px-5 !py-2.5 text-sm">
                 Open the app <ArrowRight className="h-4 w-4" />
               </a>
               <button onClick={() => document.getElementById('playground')?.scrollIntoView({ behavior: 'smooth' })} className="btn-ghost !px-5 !py-2.5 text-sm">
@@ -222,14 +222,14 @@ export default function PortfolioPage() {
         </p>
         <div className="mt-8 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
           {[
-            { href: '/special-relativity', label: 'Special Relativity' },
-            { href: '/general-relativity', label: 'General Relativity' },
-            { href: '/lab', label: 'Physics Lab' },
-            { href: '/quiz', label: 'Knowledge Quiz' },
+            { href: '/special-relativity/', label: 'Special Relativity' },
+            { href: '/general-relativity/', label: 'General Relativity' },
+            { href: '/physics-lab/', label: 'Physics Lab' },
+            { href: '/quiz/', label: 'Knowledge Quiz' },
           ].map(({ href, label }) => (
             <a
               key={href}
-              href={`#${href}`}
+              href={href}
               className="group flex items-center justify-between rounded-xl border border-space-700/60 bg-space-900/50 px-5 py-4 text-sm font-medium text-slate-300 transition-all duration-300 hover:border-electric-500/50 hover:text-electric-300"
             >
               {label}
