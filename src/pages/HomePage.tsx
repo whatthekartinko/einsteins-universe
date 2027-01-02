@@ -1,36 +1,37 @@
+
 import { Atom, Rocket, Orbit, FlaskConical, User, Brain, ArrowRight, Timer, Waves, Scale, Compass, Lightbulb } from 'lucide-react';
 
 const explorations = [
   {
-    href: '/special-relativity',
+    href: '/special-relativity/',
     icon: Rocket,
     title: 'Special Relativity',
     desc: 'Discover how space and time bend to keep the speed of light constant for everyone — and why moving clocks tick slower.',
     tint: 'from-electric-500/20 to-electric-500/5 border-electric-500/30',
   },
   {
-    href: '/general-relativity',
+    href: '/general-relativity/',
     icon: Orbit,
     title: 'General Relativity',
     desc: 'Gravity is not a force but the curvature of spacetime itself. Mass tells spacetime how to bend; spacetime tells mass how to move.',
     tint: 'from-nebula-500/20 to-nebula-500/5 border-nebula-500/30',
   },
   {
-    href: '/lab',
+    href: '/physics-lab/',
     icon: FlaskConical,
     title: 'Interactive Physics Lab',
     desc: 'Fly a spaceship near light speed with the time dilation calculator and sculpt spacetime with the curvature visualizer.',
     tint: 'from-emerald-500/20 to-emerald-500/5 border-emerald-500/30',
   },
   {
-    href: '/biography',
+    href: '/biography/',
     icon: User,
     title: "Einstein's Biography",
     desc: 'From a patent clerk in Bern to the most famous scientist alive — the life, the breakthroughs, and the legacy.',
     tint: 'from-amber-500/20 to-amber-500/5 border-amber-500/30',
   },
   {
-    href: '/quiz',
+    href: '/quiz/',
     icon: Brain,
     title: 'Knowledge Quiz',
     desc: 'Ten questions from beginner to expert. How well do you know the universe Einstein revealed?',
@@ -48,7 +49,6 @@ const facts = [
 export default function HomePage() {
   return (
     <div className="relative">
-      {/* Hero */}
       <section className="mx-auto flex max-w-7xl flex-col items-center px-4 pb-20 pt-36 text-center sm:px-6 lg:px-8 lg:pt-44">
         <div className="mb-8 animate-float-y">
           <div className="relative flex h-40 w-40 items-center justify-center sm:h-48 sm:w-48">
@@ -74,16 +74,15 @@ export default function HomePage() {
           zero, play with the equations in a hands-on lab, and test your knowledge among the stars.
         </p>
         <div className="mt-10 flex flex-col gap-4 sm:flex-row">
-          <a href="#/lab" className="btn-primary">
+          <a href="/physics-lab/" className="btn-primary">
             Enter the Physics Lab <ArrowRight className="h-4 w-4" />
           </a>
-          <a href="#/special-relativity" className="btn-ghost">
+          <a href="/special-relativity/" className="btn-ghost">
             Start Learning
           </a>
         </div>
       </section>
 
-      {/* Facts strip */}
       <section className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
           {facts.map(({ icon: Icon, value, label }) => (
@@ -96,7 +95,6 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* Exploration cards */}
       <section className="mx-auto max-w-7xl px-4 py-20 sm:px-6 lg:px-8">
         <div className="mb-10 text-center">
           <h2 className="font-display text-3xl font-bold text-white sm:text-4xl">
@@ -108,7 +106,7 @@ export default function HomePage() {
           {explorations.map(({ href, icon: Icon, title, desc, tint }) => (
             <a
               key={href}
-              href={`#${href}`}
+              href={href}
               className={`glass-panel group flex flex-col bg-gradient-to-br p-7 transition-all duration-300 hover:-translate-y-1.5 hover:shadow-xl hover:shadow-electric-500/10 ${tint}`}
             >
               <span className="mb-5 flex h-12 w-12 items-center justify-center rounded-xl border border-white/10 bg-space-900/60">
@@ -122,7 +120,6 @@ export default function HomePage() {
             </a>
           ))}
 
-          {/* Quote card */}
           <div className="glass-panel flex flex-col justify-center bg-gradient-to-br from-space-800/40 to-space-900/40 p-7">
             <Lightbulb className="mb-4 h-6 w-6 text-amber-300" />
             <blockquote className="font-display text-lg italic leading-relaxed text-slate-200">
