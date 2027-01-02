@@ -118,7 +118,7 @@ export default function SpecialRelativityPage() {
 
       {/* CTA */}
       <div className="mt-12 text-center">
-        <a href="#/lab" className="btn-primary">
+       <a href="/physics-lab/" className="btn-primary">
           Try the Time Dilation Calculator <ArrowRight className="h-4 w-4" />
         </a>
       </div>
