@@ -1,13 +1,14 @@
+
 import { useEffect, useRef, useState } from 'react';
 import { Atom, Menu, X, Rocket, Orbit, FlaskConical, User, Brain, Code2, Briefcase, MoreHorizontal, ChevronDown } from 'lucide-react';
 
 export const NAV_ITEMS = [
-  { path: '/', label: 'Portfolio', icon: Briefcase },
-  { path: '/universe', label: "Einstein's Universe", icon: Atom },
+  { path: '/portfolio', label: 'Portfolio', icon: Briefcase },
+  { path: '/', label: "Einstein's Universe", icon: Atom },
   { path: '/special-relativity', label: 'Special Relativity', icon: Rocket },
   { path: '/general-relativity', label: 'General Relativity', icon: Orbit },
-  { path: '/lab', label: 'Physics Lab', icon: FlaskConical },
-  { path: '/playground', label: 'Coding Playground', icon: Code2 },
+  { path: '/physics-lab', label: 'Physics Lab', icon: FlaskConical },
+  { path: '/coding-playground', label: 'Coding Playground', icon: Code2 },
   { path: '/biography', label: "Einstein's Biography", icon: User },
   { path: '/quiz', label: 'Knowledge Quiz', icon: Brain },
 ];
@@ -34,11 +35,10 @@ export default function Navigation({ currentPath }: NavigationProps) {
   const moreRef = useRef<HTMLDivElement | null>(null);
 
   const isActive = (path: string) =>
-    path === '/' ? currentPath === '/' : currentPath.startsWith(path);
+    path === '/' ? currentPath === '/' : currentPath === path;
 
   const moreActive = MORE_ITEMS.some(({ path }) => isActive(path));
 
-  // Close the More dropdown when clicking outside or navigating
   useEffect(() => {
     if (!moreOpen) return;
     const onClickOutside = (event: MouseEvent) => {
@@ -60,7 +60,7 @@ export default function Navigation({ currentPath }: NavigationProps) {
         DEVELOPER: KARTHIK PIRIYAR SENTHILKUMAR
       </p>
       <div className="mx-auto flex h-16 max-w-[1600px] items-center justify-between gap-3 px-4 min-w-0 sm:px-6 lg:px-4 xl:px-6">
-        <a href="#/universe" className="group flex shrink-0 items-center gap-3" onClick={() => setOpen(false)}>
+        <a href="/" className="group flex shrink-0 items-center gap-3" onClick={() => setOpen(false)}>
           <span className="relative flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-gradient-to-br from-electric-500/20 to-nebula-500/20 border border-electric-500/40">
             <Atom className="h-5 w-5 text-electric-400 animate-spin-slow" />
           </span>
@@ -69,10 +69,9 @@ export default function Navigation({ currentPath }: NavigationProps) {
           </span>
         </a>
 
-        {/* Desktop: five primary items + More dropdown */}
         <nav className="hidden min-w-0 items-center gap-1 lg:flex" aria-label="Primary">
           {PRIMARY_ITEMS.map(({ path, label, icon: Icon }) => (
-            <a key={path} href={`#${path}`} className={linkStyle(isActive(path))}>
+            <a key={path} href={path} className={linkStyle(isActive(path))}>
               <Icon className="h-4 w-4 shrink-0" />
               <span className="whitespace-nowrap">{label}</span>
             </a>
@@ -98,7 +97,7 @@ export default function Navigation({ currentPath }: NavigationProps) {
                 {MORE_ITEMS.map(({ path, label, icon: Icon }) => (
                   <a
                     key={path}
-                    href={`#${path}`}
+                    href={path}
                     role="menuitem"
                     onClick={() => setMoreOpen(false)}
                     className={`flex items-center gap-3 px-5 py-3 text-sm font-medium transition-colors ${
@@ -130,7 +129,7 @@ export default function Navigation({ currentPath }: NavigationProps) {
           {NAV_ITEMS.map(({ path, label, icon: Icon }) => (
             <a
               key={path}
-              href={`#${path}`}
+              href={path}
               onClick={() => setOpen(false)}
               className={`mt-1 flex items-center gap-3 rounded-xl px-4 py-3 text-sm font-medium transition-colors ${
                 isActive(path)
