@@ -117,7 +117,7 @@ export default function GeneralRelativityPage() {
       </section>
 
       <div className="mt-12 text-center">
-        <a href="#/lab" className="btn-primary">
+       <a href="/physics-lab/" className="btn-primary">
           Sculpt Spacetime Yourself <ArrowRight className="h-4 w-4" />
         </a>
       </div>
